@@ -166,18 +166,18 @@ export function UnlockPortalPage() {
 
   if (gateStatus === 403) {
     return (
-      <div className="max-w-xl mx-auto py-8">
-        <div className="rounded-2xl border border-[#e6e1d6] bg-white p-7 space-y-4 shadow-xs">
-          <div className="w-10 h-10 rounded-full bg-[#f2efe8] flex items-center justify-center">
-            <Lock className="w-5 h-5 text-[#2f5d50]" />
+      <div className="max-w-xl mx-auto py-8 animate-curtain">
+        <div className="gbh-surface rounded-3xl p-7 space-y-4">
+          <div className="w-10 h-10 rounded-full bg-[#6d1f32] border border-[#c59b57] text-[#f6e0b5] flex items-center justify-center">
+            <Lock className="w-4 h-4" />
           </div>
-          <h1 className="font-serif-display text-3xl text-[#252a27]">
+          <h1 className="font-serif-display text-3xl font-bold text-[#6d1f32]">
             These Letters Are Still Sealed
           </h1>
-          <p className="text-sm text-[#4a524d] leading-relaxed">
+          <p className="text-sm text-[#4a3539] leading-relaxed">
             Everything is okay — the owner is still checking in regularly, so these keepsake letters remain sealed for now. Please keep your recovery key card in a safe place until it&apos;s needed.
           </p>
-          <p className="text-xs text-[#6b726d] pt-2 border-t border-[#efeae0]">
+          <p className="text-xs text-[#6d4f54] pt-2 border-t border-[#c59b57]/35">
             Not a legal will / not legally binding.
           </p>
         </div>
@@ -257,8 +257,8 @@ export function UnlockPortalPage() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto space-y-6">
-      <div className="rounded-2xl border border-[#e6e1d6] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+    <div className="max-w-2xl mx-auto space-y-6 animate-curtain">
+      <div className="gbh-surface rounded-3xl p-6 sm:p-8 space-y-6">
         <div className="space-y-2">
           <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#c97b4b]">
             <KeyRound className="w-4 h-4" /> Open Sealed Keepsake Letters
@@ -348,7 +348,7 @@ export function UnlockPortalPage() {
           <button
             type="submit"
             disabled={unlocking}
-            className="w-full py-3 px-4 rounded-xl bg-[#2f5d50] text-white text-sm font-semibold hover:bg-[#254b40] disabled:opacity-60 transition-colors cursor-pointer"
+            className="gbh-cta-pill w-full h-12 px-4 rounded-full font-futura text-xs uppercase tracking-[0.18em] font-semibold disabled:opacity-60 cursor-pointer"
           >
             {unlocking ? "Opening Letters..." : "Unlock Vault"}
           </button>

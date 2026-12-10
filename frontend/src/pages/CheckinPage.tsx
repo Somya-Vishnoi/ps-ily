@@ -58,8 +58,8 @@ export function CheckinPage() {
   };
 
   return (
-    <div className="max-w-xl mx-auto py-8">
-      <div className="rounded-2xl border border-[#e6e1d6] bg-white p-6 sm:p-8 shadow-xs space-y-6">
+    <div className="max-w-xl mx-auto py-8 animate-curtain">
+      <div className="gbh-surface rounded-3xl p-6 sm:p-8 space-y-6">
         {loading ? (
           <p className="text-sm text-[#6b726d]">Checking vault status (read-only)...</p>
         ) : confirmed ? (
@@ -147,7 +147,7 @@ export function CheckinPage() {
                 type="button"
                 onClick={handleConfirm}
                 disabled={confirming}
-                className="w-full py-3 px-4 rounded-xl bg-[#2f5d50] text-white text-sm font-semibold hover:bg-[#254b40] disabled:opacity-60 transition-colors cursor-pointer"
+                className="gbh-cta-pill w-full h-12 px-4 rounded-full font-futura text-xs uppercase tracking-[0.18em] font-semibold disabled:opacity-60 cursor-pointer"
               >
                 {confirming ? "Confirming..." : "Confirm I'm Alive"}
               </button>

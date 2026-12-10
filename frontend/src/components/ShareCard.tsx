@@ -32,17 +32,17 @@ export function ShareCard({
   };
 
   return (
-    <div className="print-only-cards rounded-xl border border-[#d9d2c5] bg-white p-5 shadow-xs space-y-4">
-      <div className="flex items-start justify-between gap-3 border-b border-[#efeae0] pb-3">
+    <div className="print-only-cards gbh-surface rounded-2xl p-5 space-y-4">
+      <div className="flex items-start justify-between gap-3 border-b border-[#c59b57]/35 pb-3">
         <div>
-          <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-[#2f5d50]">
-            <KeyRound className="w-3.5 h-3.5" />
-            Trustee Recovery Card #{shareIndex} of {totalSharesN}
+          <div className="flex items-center gap-2 font-futura text-[10px] font-bold uppercase tracking-[0.2em] text-[#8c6b3b]">
+            <KeyRound className="w-3.5 h-3.5 text-[#6d1f32]" />
+            Crossed Keys Card #{shareIndex} of {totalSharesN}
           </div>
-          <h3 className="text-lg font-semibold text-[#1f2421] mt-1">{trusteeName}</h3>
-          <p className="text-xs text-[#6b726d]">{trusteeEmail}</p>
+          <h3 className="font-serif-display text-2xl font-bold text-[#6d1f32] mt-1">{trusteeName}</h3>
+          <p className="text-xs text-[#6d4f54]">{trusteeEmail}</p>
         </div>
-        <span className="px-2.5 py-1 rounded-full bg-[#f2efe8] text-xs font-medium text-[#2f5d50]">
+        <span className="px-3 py-1 rounded-full bg-[#f4e0de] border border-[#c59b57]/60 text-xs font-semibold text-[#6d1f32]">
           Threshold: {thresholdM} of {totalSharesN}
         </span>
       </div>

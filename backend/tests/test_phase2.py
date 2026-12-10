@@ -2,6 +2,7 @@
 
 from datetime import datetime, timedelta, timezone
 import hashlib
+import smtplib
 
 from fastapi.testclient import TestClient
 import httpx
@@ -185,3 +186,44 @@ def test_resend_api_receives_checkin_head_hash_and_switch_emails(
     test_settings.environment = "production"
     assert client.get("/api/vault/outbox").status_code == 403
     test_settings.environment = "test"
+
+
+def test_smtp_delivery_sends_to_arbitrary_recipient(
+    client: TestClient,
+    test_settings: Settings,
+    monkeypatch,
+) -> None:
+    sent_messages: list = []
+
+    class FakeSMTP:
+        def __init__(self, host: str, port: int, timeout: float = 10) -> None:
+            self.host = host
+            self.port = port
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args) -> None:
+            return None
+
+        def starttls(self) -> None:
+            return None
+
+        def login(self, user: str, password: str) -> None:
+            assert user == "somyavishnoi32@gmail.com"
+            assert password == "app-password-123"
+
+        def send_message(self, msg) -> None:
+            sent_messages.append(msg)
+
+    monkeypatch.setattr(smtplib, "SMTP", FakeSMTP)
+    test_settings.email_mode = "smtp"
+    test_settings.smtp_host = "smtp.gmail.com"
+    test_settings.smtp_port = 587
+    test_settings.smtp_user = "somyavishnoi32@gmail.com"
+    test_settings.smtp_password = "app-password-123"
+
+    vault = _signup_and_create_vault(client)
+    assert len(sent_messages) == 1
+    assert sent_messages[0]["To"] == "owner@example.com"
+    assert vault["head_hash"] in sent_messages[0].get_body(preferencelist=("plain",)).get_content()

@@ -3,8 +3,10 @@
 from collections import deque
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
+from email.message import EmailMessage
 import html
 import logging
+import smtplib
 from threading import Lock
 import uuid
 
@@ -69,11 +71,77 @@ def send_email(
     if mode == "disabled":
         return None
 
-    use_resend = mode == "resend" or (mode == "auto" and bool(settings.resend_api_key))
+    has_smtp = bool(settings.smtp_host and settings.smtp_user and settings.smtp_password)
+    use_smtp = mode == "smtp" or (mode == "auto" and has_smtp)
+    use_resend = not use_smtp and (mode == "resend" or (mode == "auto" and bool(settings.resend_api_key)))
     now_iso = datetime.now(timezone.utc).isoformat()
     record_id = str(uuid.uuid4())
 
-    if use_resend:
+    if use_smtp:
+        if not has_smtp:
+            record = OutboxEmail(
+                id=record_id,
+                vault_id=str(vault_id),
+                kind=kind,
+                recipient=to_email,
+                subject=subject,
+                text_body=text_body,
+                html_body=html_body,
+                head_hash=head_hash,
+                status="failed",
+                provider_id=None,
+                error="SMTP_HOST, SMTP_USER, or SMTP_PASSWORD is not configured",
+                sent_at=now_iso,
+            )
+            if settings.is_demo_enabled:
+                with _outbox_lock:
+                    _demo_outbox.append(record)
+            return record
+
+        try:
+            msg = EmailMessage()
+            msg["Subject"] = subject
+            msg["From"] = settings.smtp_from_email or f"P.S. ily <{settings.smtp_user}>"
+            msg["To"] = to_email
+            msg.set_content(text_body)
+            msg.add_alternative(html_body, subtype="html")
+
+            with smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=10) as server:
+                server.starttls()
+                server.login(settings.smtp_user, settings.smtp_password)
+                server.send_message(msg)
+
+            record = OutboxEmail(
+                id=record_id,
+                vault_id=str(vault_id),
+                kind=kind,
+                recipient=to_email,
+                subject=subject,
+                text_body=text_body,
+                html_body=html_body,
+                head_hash=head_hash,
+                status="sent_smtp",
+                provider_id=None,
+                error=None,
+                sent_at=now_iso,
+            )
+        except Exception as exc:
+            logger.warning("SMTP email delivery failed (%s): %s", kind, exc)
+            record = OutboxEmail(
+                id=record_id,
+                vault_id=str(vault_id),
+                kind=kind,
+                recipient=to_email,
+                subject=subject,
+                text_body=text_body,
+                html_body=html_body,
+                head_hash=head_hash,
+                status="failed",
+                provider_id=None,
+                error=str(exc),
+                sent_at=now_iso,
+            )
+    elif use_resend:
         if not settings.resend_api_key:
             record = OutboxEmail(
                 id=record_id,

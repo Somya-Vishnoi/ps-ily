@@ -21,9 +21,14 @@ class Settings(BaseSettings):
     session_ttl_seconds: int = 60 * 60 * 24 * 7  # 7 days
 
     app_base_url: str = "http://127.0.0.1:5173"
-    email_mode: str = "auto"  # auto | resend | outbox | disabled
+    email_mode: str = "auto"  # auto | smtp | resend | outbox | disabled
     resend_api_key: str | None = None
     resend_from_email: str = "P.S. ily <noreply@psily.local>"
+    smtp_host: str | None = None
+    smtp_port: int = 587
+    smtp_user: str | None = None
+    smtp_password: str | None = None
+    smtp_from_email: str | None = None
 
     @property
     def is_demo_enabled(self) -> bool:

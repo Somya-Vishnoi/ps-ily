@@ -36,38 +36,47 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start py-4">
       <section className="lg:col-span-7 space-y-6">
         <div className="space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e6efe9] text-[#2f5d50] text-xs font-medium">
-            Sealed Keepsake Letters · Zero-Knowledge
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f4e8dc] text-[#9a5530] text-xs font-medium">
+            <Mail className="w-3.5 h-3.5" /> Keepsake Letters · Sealed Until It&apos;s Time
           </span>
-          <h1 className="font-serif-display text-4xl sm:text-5xl text-[#252a27] leading-[1.12]">
-            Write letters for the people you love — sealed until the moment they&apos;re meant to be opened.
+          <h1 className="font-serif-display text-4xl sm:text-5xl text-[#252a27] leading-[1.1]">
+            Write letters for the people you love —{" "}
+            <span className="italic text-[#2f5d50]">sealed with care</span> until they&apos;re meant to be opened.
           </h1>
           <p className="text-[#4a524d] text-base leading-relaxed max-w-xl">
-            Tuck away personal notes, memories, and helpful reminders in your browser. Your trusted circle only unlocks them together if you stop checking in.
+            Tuck away personal notes, favorite memories, and gentle reminders. Your trusted circle only unlocks them together if you ever stop checking in.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-          <div className="rounded-2xl border border-[#e8e0d2] bg-[#fffdf9] p-4 space-y-2 shadow-xs">
-            <Mail className="w-5 h-5 text-[#c97b4b]" />
-            <h3 className="text-sm font-semibold">Sealed in Your Browser</h3>
-            <p className="text-xs text-[#6b726d] leading-relaxed">
-              Every letter is encrypted locally with AES-256-GCM before it ever leaves your device.
-            </p>
+        {/* Tactile Sealed Keepsake Envelope Preview */}
+        <div className="relative rounded-2xl border border-[#e6dccb] bg-gradient-to-br from-[#fffdf8] via-[#faf5eb] to-[#f3eadb] p-5 sm:p-6 shadow-sm overflow-hidden">
+          <div className="flex items-start justify-between gap-4">
+            <div className="space-y-1.5">
+              <span className="text-[11px] uppercase tracking-widest text-[#9a5530] font-semibold">
+                Sample Keepsake Envelope
+              </span>
+              <p className="font-serif-display text-2xl italic text-[#252a27]">
+                &ldquo;Open on a quiet Sunday morning…&rdquo;
+              </p>
+              <p className="text-xs text-[#5d6560] max-w-md">
+                For Maya &amp; Family · Encrypted in your browser, split across 2-of-3 trusted friends.
+              </p>
+            </div>
+            {/* Wax Seal */}
+            <div className="w-12 h-12 rounded-full bg-[#b85d3b] text-[#fff8f0] flex items-center justify-center shadow-md ring-4 ring-[#b85d3b]/15 shrink-0">
+              <span className="font-serif-display italic text-base">ily</span>
+            </div>
           </div>
-          <div className="rounded-2xl border border-[#e8e0d2] bg-[#fffdf9] p-4 space-y-2 shadow-xs">
-            <HeartHandshake className="w-5 h-5 text-[#2f5d50]" />
-            <h3 className="text-sm font-semibold">Shared Circle of Trust</h3>
-            <p className="text-xs text-[#6b726d] leading-relaxed">
-              No single person holds the whole key — M trusted friends or family open it together.
-            </p>
-          </div>
-          <div className="rounded-2xl border border-[#e8e0d2] bg-[#fffdf9] p-4 space-y-2 shadow-xs">
-            <Sprout className="w-5 h-5 text-[#2f5d50]" />
-            <h3 className="text-sm font-semibold">Gentle Check-ins</h3>
-            <p className="text-xs text-[#6b726d] leading-relaxed">
-              A quiet, scanner-safe check-in button keeps your letters sealed while you&apos;re here.
-            </p>
+          <div className="mt-4 pt-3 border-t border-[#e8decd] flex flex-wrap items-center gap-4 text-[11px] text-[#6b726d]">
+            <span className="inline-flex items-center gap-1">
+              <Sprout className="w-3.5 h-3.5 text-[#2f5d50]" /> 1. Write &amp; seal locally
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <HeartHandshake className="w-3.5 h-3.5 text-[#2f5d50]" /> 2. Share keys with your circle
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <Mail className="w-3.5 h-3.5 text-[#c97b4b]" /> 3. Gentle check-ins keep it sealed
+            </span>
           </div>
         </div>
 

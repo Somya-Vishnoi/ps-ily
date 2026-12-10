@@ -26,20 +26,18 @@ export function VaultInspector({ vault }: VaultInspectorProps) {
   };
 
   return (
-    <div className="rounded-xl border border-[#e6e1d6] bg-white p-5 space-y-3">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <h3 className="text-base font-semibold text-[#1f2421] flex items-center gap-2">
-            <Database className="w-4 h-4 text-[#2f5d50]" />
-            Zero-Knowledge Server DB Inspector
-          </h3>
-          <p className="text-xs text-[#6b726d] mt-1">
-            Exact ciphertext stored in PostgreSQL. Notice that no Shamir shares, raw DEK, passphrase, or plaintext exist on the server.
-          </p>
-        </div>
+    <div className="gbh-surface rounded-2xl p-5 sm:p-6 space-y-3">
+      <div>
+        <h3 className="font-serif-display text-2xl font-bold text-[#6d1f32] flex items-center gap-2">
+          <Database className="w-4 h-4 text-[#8c6b3b]" />
+          Zero-Knowledge Server DB Inspector
+        </h3>
+        <p className="text-xs text-[#5e4246] mt-1">
+          Exact ciphertext stored in PostgreSQL. Notice that no Shamir shares, raw DEK, passphrase, or plaintext exist on the server.
+        </p>
       </div>
 
-      <pre className="font-mono-code text-[11px] leading-relaxed bg-[#181c1a] text-[#dce5df] rounded-lg p-4 overflow-x-auto max-h-96">
+      <pre className="font-mono-code text-[11px] leading-relaxed bg-[#2b1a1f] text-[#f6e0b5] border border-[#c59b57]/60 rounded-xl p-4 overflow-x-auto max-h-96">
         {JSON.stringify(serverRecordPreview, null, 2)}
       </pre>
     </div>

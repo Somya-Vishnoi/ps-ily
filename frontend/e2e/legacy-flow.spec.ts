@@ -78,7 +78,7 @@ test("full P.S. ily flow: create -> split -> check-in -> rotate -> offline kit -
   // 4. Bot-scanner-safe check-in + Head-hash email anchor in Outbox
   await page.getByRole("link", { name: "Open Check-in Page" }).click();
   await expect(page.getByText(/opening this page did not reset your timer/i)).toBeVisible();
-  await page.getByRole("button", { name: "Confirm I'm Alive" }).click();
+  await page.getByRole("button", { name: "I'm Here — Keep Letters Sealed" }).click();
   await expect(page.getByText("Check-in Confirmed")).toBeVisible();
   const headHashAfterCheckin = (
     await page.locator(".font-mono-code.break-all").last().innerText()

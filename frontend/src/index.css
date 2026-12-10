@@ -227,8 +227,24 @@
 }
 
 @media print {
-  body {
+  html,
+  body,
+  #root,
+  main {
+    display: block !important;
+    position: static !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
     background: #ffffff !important;
+    background-image: none !important;
+    color: #1f2421 !important;
+  }
+  .animate-curtain,
+  .animate-fade-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
   .no-print {
     display: none !important;
@@ -236,5 +252,7 @@
   .print-only-cards {
     break-inside: avoid;
     page-break-inside: avoid;
+    margin-bottom: 16px !important;
+    box-shadow: none !important;
   }
 }

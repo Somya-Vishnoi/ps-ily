@@ -149,7 +149,7 @@ export function CheckinPage() {
                 disabled={confirming}
                 className="gbh-cta-pill w-full h-12 px-4 rounded-full font-futura text-xs uppercase tracking-[0.18em] font-semibold disabled:opacity-60 cursor-pointer"
               >
-                {confirming ? "Confirming..." : "Confirm I'm Alive"}
+                {confirming ? "Confirming..." : "I'm Here — Keep Letters Sealed"}
               </button>
             ) : (
               <div className="rounded-xl bg-[#fef2f2] border border-[#fecaca] p-4 text-xs text-[#991b1b]">

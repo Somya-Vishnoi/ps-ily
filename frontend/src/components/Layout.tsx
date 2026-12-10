@@ -21,7 +21,7 @@ export function Layout({
 }: LayoutProps) {
   return (
     <div className="relative min-h-screen flex flex-col text-[#281b1e]">
-      <div aria-hidden="true" className="paper-grain pointer-events-none fixed inset-0 z-50" />
+      <div aria-hidden="true" className="no-print paper-grain pointer-events-none fixed inset-0 z-50" />
 
       {/* Mendl's Top Awning Ribbon */}
       <div className="no-print h-2 w-full mendls-stripe border-b border-[#c59b57]/50" />

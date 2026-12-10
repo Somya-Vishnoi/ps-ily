@@ -317,8 +317,8 @@ def send_grace_warning_email(
         f"<p>Hello {html.escape(owner_name)}, your check-in for <strong>{html.escape(vault_title)}</strong> is overdue. "
         f"Your grace window ends on <strong>{html.escape(ends_str)}</strong>.</p>"
         f"<p>Audit Head Hash: <code>{html.escape(head_hash)}</code></p>"
-        f"<p><a href=\"{html.escape(checkin_url)}\" style=\"display:inline-block;background:#d97706;color:#fff;"
-        f"padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600\">Confirm I'm Alive</a></p></div>"
+        f"<p><a href=\"{html.escape(checkin_url)}\" style=\"display:inline-block;background:#6d1f32;color:#fff;"
+        f"padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:600\">Check In &amp; Keep Letters Sealed</a></p></div>"
     )
     return send_email(
         settings,

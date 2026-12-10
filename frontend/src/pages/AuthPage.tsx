@@ -96,25 +96,26 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
               }
             }}
             data-open={envelopeOpen}
-            className="gbh-envelope-stage gbh-surface rounded-2xl h-64 p-5 relative overflow-hidden flex flex-col items-center justify-end cursor-pointer select-none"
+            className="gbh-envelope-stage gbh-surface rounded-2xl h-72 p-5 pt-11 relative overflow-hidden flex flex-col items-center justify-end cursor-pointer select-none"
           >
-            <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#6d1f32]/85 text-[10px] font-futura uppercase tracking-[0.14em] text-[#fbf5eb] font-semibold">
+            <div className="absolute top-3 left-4 font-futura text-[10px] uppercase tracking-[0.16em] text-[#5e4246] font-semibold">
+              {envelopeOpen ? "Letter Unsealed" : "Keepsake Preview"}
+            </div>
+            <div className="absolute top-3 right-3 z-40 px-2.5 py-1 rounded-full bg-[#6d1f32] text-[10px] font-futura uppercase tracking-[0.14em] text-[#fbf5eb] font-semibold">
               {envelopeOpen ? "Tap to seal" : "Tap to unseal"}
             </div>
 
-            <div className="gbh-letter-sheet relative z-10 w-full max-w-[265px] rounded-lg border border-[#c59b57]/80 bg-[#fffdf9] px-4 py-3.5 shadow-lg text-center">
+            <div className="gbh-letter-sheet relative w-full max-w-[260px] rounded-lg border border-[#c59b57]/80 bg-[#fffdf9] px-4 py-3 shadow-lg text-center">
               <span className="inline-flex items-center gap-1 font-futura text-[9px] uppercase tracking-[0.2em] text-[#8c6b3b] font-bold">
                 <Sparkles className="w-2.5 h-2.5" /> P.S. I Love You
               </span>
-              <p className="font-handwritten text-xl text-[#6d1f32] mt-0.5 leading-snug">
-                {envelopeOpen
-                  ? "\u201CThe spare key is behind the red atlas—and I love you more than words.\u201D"
-                  : "\u201COpen on a quiet Sunday morning\u2026\u201D"}
+              <p className="font-handwritten text-lg text-[#6d1f32] mt-0.5 leading-snug">
+                &ldquo;The spare key is behind the red atlas—and I love you more than words.&rdquo;
               </p>
             </div>
 
             {/* Envelope Pocket + Diagonal SVG Fold */}
-            <div className="relative z-20 -mt-3 w-full max-w-[285px] h-28 border border-[#c59b57] bg-[#eed7d4] shadow-md overflow-hidden">
+            <div className="relative z-20 -mt-5 w-full max-w-[285px] h-28 border border-[#c59b57] bg-[#eed7d4] shadow-md overflow-hidden">
               <svg
                 aria-hidden="true"
                 viewBox="0 0 400 140"
@@ -126,7 +127,7 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
                 <polygon points="0,140 200,66 400,140" fill="#fbf5eb" stroke="#c59b57" strokeWidth="1.4" />
               </svg>
               <div className="relative z-10 h-full flex items-end justify-center pb-2.5">
-                <span className="font-futura text-[9px] uppercase tracking-[0.22em] text-[#6d1f32] font-semibold bg-[#fbf5eb]/90 px-2.5 py-0.5 border border-[#c59b57]/60">
+                <span className="font-futura text-[9px] uppercase tracking-[0.22em] text-[#6d1f32] font-semibold bg-[#fbf5eb]/95 px-2.5 py-0.5 border border-[#c59b57]/60">
                   AES-256-GCM Sealed
                 </span>
               </div>
@@ -135,7 +136,7 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
             {/* 3D Top Flap */}
             <div
               aria-hidden="true"
-              className="gbh-flap absolute inset-x-0 bottom-[5.8rem] mx-auto max-w-[285px] h-16 z-30 pointer-events-none"
+              className="gbh-flap absolute inset-x-0 bottom-[5.35rem] mx-auto max-w-[285px] h-14 pointer-events-none"
             >
               <svg viewBox="0 0 400 100" preserveAspectRatio="none" className="w-full h-full drop-shadow-sm">
                 <polygon points="0,0 400,0 200,98" fill="#e9c8c4" stroke="#c59b57" strokeWidth="2" />
@@ -145,7 +146,7 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
             {/* Pulsing Burgundy Wax Seal */}
             <div
               aria-hidden="true"
-              className="gbh-wax-seal animate-seal-pulse absolute left-1/2 bottom-[5rem] -translate-x-1/2 z-40 w-11 h-11 rounded-full bg-[#6d1f32] border-2 border-[#c59b57] text-[#f6e0b5] flex items-center justify-center"
+              className="gbh-wax-seal animate-seal-pulse absolute left-1/2 bottom-[4.35rem] -translate-x-1/2 z-40 w-11 h-11 rounded-full bg-[#6d1f32] border-2 border-[#c59b57] text-[#f6e0b5] flex items-center justify-center"
             >
               <span className="font-serif-display italic text-lg font-bold">ily</span>
             </div>
@@ -165,7 +166,7 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
 
         {/* Card 2: Interactive 2-of-3 Crossed Keys Split */}
         <div className="flex flex-col">
-          <div className="gbh-surface rounded-2xl h-64 p-5 flex flex-col justify-between">
+          <div className="gbh-surface rounded-2xl h-72 p-5 flex flex-col justify-between">
             <div className="flex items-center justify-between">
               <span className="font-futura text-[10px] uppercase tracking-[0.16em] text-[#7c5c50] font-semibold">
                 Tap any 2 keys
@@ -234,7 +235,7 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
 
         {/* Card 3: Interactive Scanner-Safe Check-in */}
         <div className="flex flex-col">
-          <div className="gbh-surface rounded-2xl h-64 p-5 flex flex-col justify-between">
+          <div className="gbh-surface rounded-2xl h-72 p-5 flex flex-col justify-between">
             <div className="flex items-center justify-between">
               <span className="font-futura text-[10px] uppercase tracking-[0.16em] text-[#7c5c50] font-semibold">
                 Test check-in

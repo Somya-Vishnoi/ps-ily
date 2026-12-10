@@ -13,6 +13,10 @@
     font-family: "Instrument Serif", Georgia, serif;
   }
 
+  .font-handwritten {
+    font-family: "Caveat", cursive;
+  }
+
   code, pre, .font-mono-code {
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   }

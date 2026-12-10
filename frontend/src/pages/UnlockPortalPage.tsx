@@ -229,10 +229,11 @@ export function UnlockPortalPage() {
           </div>
         ) : (
           <div className="space-y-4">
-            {messages.map((msg) => (
+            {messages.map((msg, idx) => (
               <article
                 key={msg.id}
-                className="print-only-cards rounded-2xl border border-[#d9d2c5] bg-white p-6 space-y-3 shadow-xs"
+                style={{ animationDelay: `${idx * 90}ms` }}
+                className="animate-fade-up print-only-cards rounded-2xl border-2 border-[#c59b57]/60 bg-[#fbf6ee] p-6 space-y-3 shadow-md transition-transform duration-300 hover:-translate-y-0.5"
               >
                 <div className="flex items-center gap-2 text-xs uppercase tracking-wider font-semibold text-[#2f5d50]">
                   <FileText className="w-3.5 h-3.5" />

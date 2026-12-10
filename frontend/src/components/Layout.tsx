@@ -20,19 +20,19 @@ export function Layout({
   trusteeMode = false,
 }: LayoutProps) {
   return (
-    <div className="min-h-screen flex flex-col text-[#252a27]">
-      <header className="no-print border-b border-[#e8e0d2] bg-[#fffdf9]/85 backdrop-blur-sm">
+    <div className="min-h-screen flex flex-col text-[#2b1e21]">
+      <header className="no-print border-b-2 border-[#c59b57]/50 bg-[#fbf6ee]/95 backdrop-blur-sm">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-[#2f5d50] text-[#fbf9f3] flex items-center justify-center shadow-xs">
+            <div className="w-9 h-9 rounded-full bg-[#6e2334] text-[#f5dfba] border border-[#c59b57] flex items-center justify-center shadow-xs">
               <Flower2 className="w-4 h-4" />
             </div>
             <div>
-              <span className="font-serif-display text-2xl tracking-tight leading-none block">
+              <span className="font-serif-display text-2xl tracking-tight leading-none block text-[#6e2334]">
                 P.S. ily
               </span>
-              <span className="text-[11px] uppercase tracking-widest text-[#6b726d]">
-                {trusteeMode ? "Sealed Keepsake Letters" : "Sealed Keepsake Vault"}
+              <span className="text-[10px] uppercase tracking-[0.22em] text-[#8c6b3b] font-semibold">
+                {trusteeMode ? "Sealed Keepsake Letters" : "Concierge Keepsake Vault"}
               </span>
             </div>
           </div>

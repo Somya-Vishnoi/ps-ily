@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { KeyRound, ShieldCheck, Timer, Users } from "lucide-react";
+import { HeartHandshake, Mail, ShieldCheck, Sprout } from "lucide-react";
 import { api, ApiError } from "../api/client";
 import type { User } from "../types";
 
@@ -36,37 +36,37 @@ export function AuthPage({ onAuthenticated }: AuthPageProps) {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start py-4">
       <section className="lg:col-span-7 space-y-6">
         <div className="space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e9f0ec] text-[#2f5d50] text-xs font-medium">
-            Zero-Knowledge Digital Legacy Vault
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e6efe9] text-[#2f5d50] text-xs font-medium">
+            Sealed Keepsake Letters · Zero-Knowledge
           </span>
-          <h1 className="font-serif-display text-4xl sm:text-5xl text-[#1f2421] leading-tight">
-            Leave final letters and instructions that only open when you stop checking in.
+          <h1 className="font-serif-display text-4xl sm:text-5xl text-[#252a27] leading-[1.12]">
+            Write letters for the people you love — sealed until the moment they&apos;re meant to be opened.
           </h1>
           <p className="text-[#4a524d] text-base leading-relaxed max-w-xl">
-            Encrypt your words locally in your browser, split recovery authority across trusted people using threshold keys, and gate release behind a tamper-evident check-in timer.
+            Tuck away personal notes, memories, and helpful reminders in your browser. Your trusted circle only unlocks them together if you stop checking in.
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-          <div className="rounded-xl border border-[#e6e1d6] bg-white p-4 space-y-2">
-            <KeyRound className="w-5 h-5 text-[#2f5d50]" />
-            <h3 className="text-sm font-semibold">Client-Side Encryption</h3>
+          <div className="rounded-2xl border border-[#e8e0d2] bg-[#fffdf9] p-4 space-y-2 shadow-xs">
+            <Mail className="w-5 h-5 text-[#c97b4b]" />
+            <h3 className="text-sm font-semibold">Sealed in Your Browser</h3>
             <p className="text-xs text-[#6b726d] leading-relaxed">
-              AES-256-GCM envelope encryption with Argon2id key wrapping inside your browser.
+              Every letter is encrypted locally with AES-256-GCM before it ever leaves your device.
             </p>
           </div>
-          <div className="rounded-xl border border-[#e6e1d6] bg-white p-4 space-y-2">
-            <Users className="w-5 h-5 text-[#2f5d50]" />
-            <h3 className="text-sm font-semibold">M-of-N Threshold</h3>
+          <div className="rounded-2xl border border-[#e8e0d2] bg-[#fffdf9] p-4 space-y-2 shadow-xs">
+            <HeartHandshake className="w-5 h-5 text-[#2f5d50]" />
+            <h3 className="text-sm font-semibold">Shared Circle of Trust</h3>
             <p className="text-xs text-[#6b726d] leading-relaxed">
-              No single trustee can unlock your vault alone; M trustees must combine shares.
+              No single person holds the whole key — M trusted friends or family open it together.
             </p>
           </div>
-          <div className="rounded-xl border border-[#e6e1d6] bg-white p-4 space-y-2">
-            <Timer className="w-5 h-5 text-[#2f5d50]" />
-            <h3 className="text-sm font-semibold">Scanner-Safe Switch</h3>
+          <div className="rounded-2xl border border-[#e8e0d2] bg-[#fffdf9] p-4 space-y-2 shadow-xs">
+            <Sprout className="w-5 h-5 text-[#2f5d50]" />
+            <h3 className="text-sm font-semibold">Gentle Check-ins</h3>
             <p className="text-xs text-[#6b726d] leading-relaxed">
-              Check-ins require an explicit confirmation button and log to a SHA-256 hash chain.
+              A quiet, scanner-safe check-in button keeps your letters sealed while you&apos;re here.
             </p>
           </div>
         </div>

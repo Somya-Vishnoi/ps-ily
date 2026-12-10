@@ -115,9 +115,9 @@ export function CheckinPage() {
           <div className="space-y-5">
             <div className="space-y-1">
               <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#2f5d50]">
-                <Clock className="w-4 h-4" /> Dead-Man&apos;s Switch Check-in
+                <Clock className="w-4 h-4" /> Gentle Check-in
               </div>
-              <h1 className="font-serif-display text-3xl text-[#1f2421]">
+              <h1 className="font-serif-display text-3xl text-[#252a27]">
                 {status.vault_title}
               </h1>
             </div>

@@ -100,7 +100,7 @@ test("full P.S. ily flow: create -> split -> check-in -> rotate -> offline kit -
   const preTriggerCtx = await browser.newContext();
   const preTriggerPage = await preTriggerCtx.newPage();
   await preTriggerPage.goto(e1UnlockHref!);
-  await expect(preTriggerPage.getByText("This Vault Is Still Protected")).toBeVisible();
+  await expect(preTriggerPage.getByText("These Letters Are Still Sealed")).toBeVisible();
   await preTriggerCtx.close();
 
   // 6. New-DEK Share Rotation (Epoch 1 -> Epoch 2)

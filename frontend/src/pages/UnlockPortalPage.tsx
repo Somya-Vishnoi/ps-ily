@@ -171,11 +171,11 @@ export function UnlockPortalPage() {
           <div className="w-10 h-10 rounded-full bg-[#f2efe8] flex items-center justify-center">
             <Lock className="w-5 h-5 text-[#2f5d50]" />
           </div>
-          <h1 className="font-serif-display text-3xl text-[#1f2421]">
-            This Vault Is Still Protected
+          <h1 className="font-serif-display text-3xl text-[#252a27]">
+            These Letters Are Still Sealed
           </h1>
           <p className="text-sm text-[#4a524d] leading-relaxed">
-            The owner is still checking in regularly, so nothing can be downloaded or opened right now. Please keep your recovery key card in a safe place — this link will automatically activate if the owner stops checking in.
+            Everything is okay — the owner is still checking in regularly, so these keepsake letters remain sealed for now. Please keep your recovery key card in a safe place until it&apos;s needed.
           </p>
           <p className="text-xs text-[#6b726d] pt-2 border-t border-[#efeae0]">
             Not a legal will / not legally binding.
@@ -259,18 +259,18 @@ export function UnlockPortalPage() {
     <div className="max-w-2xl mx-auto space-y-6">
       <div className="rounded-2xl border border-[#e6e1d6] bg-white p-6 sm:p-8 shadow-xs space-y-6">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#2f5d50]">
-            <KeyRound className="w-4 h-4" /> Step-by-Step Vault Recovery
+          <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#c97b4b]">
+            <KeyRound className="w-4 h-4" /> Open Sealed Keepsake Letters
           </div>
-          <h1 className="font-serif-display text-3xl sm:text-4xl text-[#1f2421]">
+          <h1 className="font-serif-display text-3xl sm:text-4xl text-[#252a27]">
             Hello {payload.trustee_name}
           </h1>
           <p className="text-sm text-[#4a524d] leading-relaxed">
-            The check-in timer for <strong>&ldquo;{payload.vault_title}&rdquo;</strong> has triggered. To open the letters inside, any{" "}
-            <strong>{payload.threshold_m} of the {payload.total_shares_n} trustees</strong> must enter their recovery keys below.
+            Someone you love left <strong>&ldquo;{payload.vault_title}&rdquo;</strong> to be shared with you. To open the letters inside together, any{" "}
+            <strong>{payload.threshold_m} of the {payload.total_shares_n} trusted people</strong> can enter their recovery keys below.
           </p>
           <p className="text-xs text-[#6b726d]">
-            Everything opens quietly inside this browser window — your recovery keys are never uploaded. Not a legal will / not legally binding.
+            Everything opens quietly inside this browser window — your recovery keys stay with you. Not a legal will / not legally binding.
           </p>
         </div>
 
